@@ -1,6 +1,9 @@
 (() => {
   "use strict";
   const hero = document.querySelector("#hero-video");
+  const english = document.documentElement.lang === "en";
+  const openMenuLabel = english ? "Open menu" : "Abrir menu";
+  const closeMenuLabel = english ? "Close menu" : "Fechar menu";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const connection = navigator.connection;
   let heroVisible = true;
@@ -15,7 +18,7 @@
   } else {
     revealTargets.forEach((target, index) => {
       target.classList.add("reveal-on-scroll");
-      target.style.transitionDelay = `${Math.min(index % 6, 4) * 70}ms`;
+      target.style.transitionDelay = `${(index % 4) * 40}ms`;
     });
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -25,15 +28,54 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.12 },
+      { rootMargin: "120px 0px", threshold: 0.01 },
     );
     revealTargets.forEach((target) => revealObserver.observe(target));
   }
+  const menuButton = document.querySelector(".menu-toggle");
+  const mobileNav = document.querySelector("#mobile-nav");
+  function closeMenu() {
+    mobileNav.hidden = true;
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", openMenuLabel);
+  }
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") === "true";
+    mobileNav.hidden = open;
+    menuButton.setAttribute("aria-expanded", String(!open));
+    menuButton.setAttribute("aria-label", open ? openMenuLabel : closeMenuLabel);
+  });
+  mobileNav
+    .querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", closeMenu));
+  function closeOutsideMenu(event) {
+    if (!mobileNav.hidden && !mobileNav.contains(event.target) && !menuButton.contains(event.target))
+      closeMenu();
+  }
+  document.addEventListener("click", closeOutsideMenu);
+  document.addEventListener("focusin", closeOutsideMenu);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !mobileNav.hidden) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
+  window
+    .matchMedia("(min-width: 761px)")
+    .addEventListener("change", (event) => {
+      if (event.matches) closeMenu();
+    });
+  document.querySelector("#year").textContent = String(
+    new Date().getFullYear(),
+  );
+  if (!hero) return;
+
+  const mediaRoot = english ? "../" : "";
   function loadHero() {
     if (hero.hasAttribute("src")) return;
     hero.src = window.matchMedia("(max-width: 760px)").matches
-      ? "hero-mobile.mp4"
-      : "hero-desktop.mp4";
+      ? mediaRoot + "hero-mobile.mp4"
+      : mediaRoot + "hero-desktop.mp4";
     hero.load();
   }
   function playHero() {
@@ -57,33 +99,6 @@
   reduceMotion.addEventListener("change", () => {
     if (reduceMotion.matches) hero.pause();
   });
-  const menuButton = document.querySelector(".menu-toggle");
-  const mobileNav = document.querySelector("#mobile-nav");
-  function closeMenu() {
-    mobileNav.hidden = true;
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Abrir menu");
-  }
-  menuButton.addEventListener("click", () => {
-    const open = menuButton.getAttribute("aria-expanded") === "true";
-    mobileNav.hidden = open;
-    menuButton.setAttribute("aria-expanded", String(!open));
-    menuButton.setAttribute("aria-label", open ? "Abrir menu" : "Fechar menu");
-  });
-  mobileNav
-    .querySelectorAll("a")
-    .forEach((link) => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !mobileNav.hidden) {
-      closeMenu();
-      menuButton.focus();
-    }
-  });
-  window
-    .matchMedia("(min-width: 761px)")
-    .addEventListener("change", (event) => {
-      if (event.matches) closeMenu();
-    });
   const dialog = document.querySelector("#film-dialog");
   const film = document.querySelector("#showreel");
   const filmStrip = document.querySelector(".film-strip");
@@ -98,7 +113,9 @@
     const canGoNext = hasOverflow && filmStrip.scrollLeft < maxScroll - 2;
     reelControls.forEach((control) => {
       const isPrev = control.dataset.carousel === "prev";
-      control.classList.toggle("is-available", isPrev ? canGoPrev : canGoNext);
+      const available = isPrev ? canGoPrev : canGoNext;
+      control.disabled = !available;
+      control.classList.toggle("is-available", available);
     });
   }
   portfolioFilters.forEach((filter) => {
@@ -107,12 +124,12 @@
       portfolioFilters.forEach((button) => {
         const active = button === filter;
         button.classList.toggle("is-active", active);
-        button.setAttribute("aria-selected", String(active));
+        button.setAttribute("aria-pressed", String(active));
       });
       filmStrip.querySelectorAll(".film-card").forEach((card) => {
         card.hidden = category !== "all" && card.dataset.category !== category;
       });
-      filmStrip.scrollTo({ left: 0, behavior: "auto" });
+      filmStrip.scrollTo({ left: 0, behavior: "instant" });
       requestAnimationFrame(() => requestAnimationFrame(updateReelControls));
     });
   });
@@ -124,7 +141,7 @@
       const gap = Number.parseFloat(getComputedStyle(filmStrip).gap) || 0;
       filmStrip.scrollBy({
         left: direction * ((card?.getBoundingClientRect().width || 320) + gap),
-        behavior: "smooth",
+        behavior: reduceMotion.matches ? "instant" : "smooth",
       });
     });
   });
@@ -146,7 +163,7 @@
   document.querySelectorAll("[data-film]").forEach((button) => {
     button.addEventListener("click", () => {
       if (typeof dialog.showModal !== "function") {
-        window.location.href = "showreel.mp4";
+        window.location.href = mediaRoot + "showreel.mp4";
         return;
       }
       returnFocus = button;
@@ -159,7 +176,7 @@
         source.src =
           window.matchMedia("(max-width: 760px)").matches ||
           connection?.saveData
-            ? "showreel.mp4"
+            ? mediaRoot + "showreel.mp4"
             : source.dataset.src;
         film.load();
       }
@@ -201,7 +218,7 @@
         heroVisible = entries[0].isIntersecting;
         sticky.classList.toggle("is-visible", !heroVisible);
         if (!heroVisible) hero.pause();
-        else if (hero.hasAttribute("src")) resumeBackground();
+        else if (document.readyState === "complete") resumeBackground();
       },
       { threshold: 0.1 },
     ).observe(document.querySelector(".hero"));
@@ -209,9 +226,6 @@
     if (document.hidden) {
       hero.pause();
       film.pause();
-    } else if (hero.hasAttribute("src")) resumeBackground();
+    } else if (document.readyState === "complete") resumeBackground();
   });
-  document.querySelector("#year").textContent = String(
-    new Date().getFullYear(),
-  );
 })();

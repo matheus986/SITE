@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-error-page>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#101110" />
     <title>Página não encontrada — Midnight Aerials</title>
+    <script src="/language.js"></script>
     <style>
       * {
         box-sizing: border-box;
@@ -22,6 +23,10 @@
       }
       main {
         max-width: 560px;
+      }
+      html[lang="en"] [data-copy="pt"],
+      html[lang="pt-BR"] [data-copy="en"] {
+        display: none;
       }
       small {
         letter-spacing: 0.15em;
@@ -54,12 +59,16 @@
   <body>
     <main>
       <small>MIDNIGHT AERIALS / 404</small>
-      <h1>Vamos voltar<br />ao plano inicial.</h1>
-      <p>
-        Este endereço não existe. O portfólio e o contato estão na página
-        principal.
-      </p>
-      <a href="https://midnightaerials.com/">Ir para o início ↗</a>
+      <h1>
+        <span data-copy="pt">Vamos voltar<br />ao plano inicial.</span>
+        <span data-copy="en">Let’s get back<br />on course.</span>
+      </h1>
+      <p data-copy="pt">Este endereço não existe. O portfólio e o contato estão na página principal.</p>
+      <p data-copy="en">This page doesn’t exist. You’ll find our work and contact details on the home page.</p>
+      <nav class="language-switch">
+        <a href="/" lang="pt-BR">Ir para o início ↗</a>
+        <a href="/en/" lang="en">Go to homepage ↗</a>
+      </nav>
     </main>
   </body>
 </html>

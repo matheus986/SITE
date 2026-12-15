@@ -17,7 +17,7 @@ O repositório público contém o pacote pronto para hospedagem. Os arquivos na 
 2. Executar `python scripts/validate_site.py`.
 3. Gerar o pacote com `python scripts/build_github_export.py`.
 4. Conferir com `python scripts/validate_site.py --root dist`.
-5. Enviar os arquivos alterados de `dist/` para a raiz da branch `main` pelo GitHub. Preservar `CNAME` e `.nojekyll`. Se um arquivo deixar de existir no pacote, revisar suas referências antes de removê-lo do repositório.
+5. Enviar o conteúdo de `dist/` para a raiz da branch `main` pelo GitHub. Manter a pasta `en/` com as duas páginas em inglês. Preservar `CNAME` e `.nojekyll`. Se um arquivo deixar de existir no pacote, revisar suas referências antes de removê-lo do repositório.
 6. Aguardar a publicação em Actions e verificar o site.
 
 `dist/` é gerado novamente a cada execução: não editar seus arquivos manualmente. O showreel publicado usa a versão completa em 720p para respeitar o limite de envio pelo navegador; a versão 1080p está preservada nas fontes locais.
