@@ -779,6 +779,25 @@ svg {
   font-weight: 500;
   margin-top: 10px;
 }
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 32px;
+}
+.service-link svg {
+  flex: none;
+  color: #a8aca3;
+}
+.service:target .service-link svg,
+.service-link:hover svg,
+.service-link:focus-visible svg {
+  color: #ebad75;
+}
+.service:target .service-image {
+  outline: 2px solid #ebad75;
+  outline-offset: 4px;
+}
 .service > p:not(.eyebrow) {
   font-size: 1rem;
   color: #b9bdb2;
@@ -1025,6 +1044,25 @@ svg {
 }
 .contact .eyebrow {
   margin-bottom: 30px;
+}
+.contact-location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95em;
+  color: #d4d7ce;
+}
+.contact-location [aria-hidden] {
+  color: #9b9c98;
+}
+@media (max-width: 430px) {
+  .contact-location {
+    flex-direction: column;
+    gap: 0.25em;
+  }
+  .contact-location [aria-hidden] {
+    display: none;
+  }
 }
 .contact h2 {
   font-size: clamp(4.5rem, 8vw, 8rem);
