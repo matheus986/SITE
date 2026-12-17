@@ -104,9 +104,16 @@ body:has(#exemplos) .project-empty,
   font-size: clamp(1.1rem, 1.65vw, 1.6rem);
   font-weight: 700;
   letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.project-price {
+  grid-column: 1;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .project-caption .ui-arrow {
-  grid-area: 1 / 2 / 3;
+  grid-area: 1 / 2 / 4;
   width: 42px;
   height: 42px;
   padding: 8px;
@@ -155,8 +162,9 @@ body:has(#exemplos) .project-empty,
 }
 .project-photo {
   height: 100%;
-  object-fit: cover;
-  background: #dddcd8;
+  min-height: 0;
+  object-fit: contain;
+  background: #d4d2d1;
 }
 .project-info {
   padding: 76px 9% 50px;
@@ -169,7 +177,9 @@ body:has(#exemplos) .project-empty,
 .project-info h2 {
   text-transform: uppercase;
   margin-block: 14px 20px;
-  font-size: clamp(2.6rem, 4vw, 4rem);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .project-description {
   color: #d3d3cd;
@@ -219,7 +229,7 @@ body:has(#exemplos) .project-empty,
     width: min(520px, 92vw);
   }
   .project-photo {
-    object-fit: contain;
+    height: auto;
     max-height: 40svh;
   }
   .project-info {

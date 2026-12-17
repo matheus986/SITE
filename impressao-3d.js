@@ -82,7 +82,8 @@
       const photo = dialog.querySelector(".project-photo");
       photo.src = image.src;
       photo.alt = image.alt;
-      dialog.querySelector(".eyebrow").textContent = (demo ? copy.example + " · " : "") + category;
+      const price = article.querySelector(".project-price")?.textContent;
+      dialog.querySelector(".eyebrow").textContent = [demo && copy.example, category, price].filter(Boolean).join(" · ");
       dialog.querySelector("h2").textContent = title;
       dialog.querySelector(".project-description").textContent = article.querySelector("p").textContent;
       showListing(article.dataset.cults);

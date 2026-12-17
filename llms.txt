@@ -15,6 +15,7 @@
 ## Modelos 3D e soluções personalizadas de engenharia
 
 - [Modelagem e impressão 3D](https://midnightaerials.com/impressao-3d.html) — Projetos de peças sob medida para impressão 3D.
+- [Modelos para drones FPV](https://midnightaerials.com/impressao-3d.html#projetos) — Suportes, alças e dampers organizados por frame.
 - [Solicitar um modelo 3D](https://midnightaerials.com/impressao-3d.html#contato) — Envie pelo WhatsApp uma foto, um esboço ou uma descrição do que a peça precisa fazer.
 - [Engenharia sob medida](https://midnightaerials.com/#engenharia) — Adaptação de montagens de câmera, planejamento de voo e modelagem de peças.
 - [Matheus Lucas](https://midnightaerials.com/#piloto) — Engenheiro eletricista e piloto de drones FPV desde 2016.
@@ -36,4 +37,5 @@ Midnight Aerials is based in Brasília, Brazil, and available worldwide for film
 - [Showreel](https://midnightaerials.com/en/#portfolio) — Watch aerial shots of architecture, boats in motion, concerts and festivals.
 - [Meet the pilot](https://midnightaerials.com/en/#piloto) — Matheus Lucas is an electrical engineer who has flown FPV drones since 2016.
 - [Custom 3D design](https://midnightaerials.com/en/3d-printing.html#contato) — Share a photo, sketch or description of the part you need.
+- [FPV drone models](https://midnightaerials.com/en/3d-printing.html#projetos) — Camera mounts, handles and dampers grouped by frame.
 - [Quotes and availability](https://midnightaerials.com/en/#contato) — Contact Matheus by WhatsApp or email about a shoot or a custom project.
